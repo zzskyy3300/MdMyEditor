@@ -23,6 +23,6 @@ Copyright © 2026 ZS（GitHub: zzskyy3300）. All Rights Reserved.
 
 五、联系方式
 版权与 AI 辅助创作相关疑问，请通过 GitHub 仓库 zzskyy3300/MdMyEditor 联系作者。
-AI 辅助范围、人工参与环节与责任边界的完整披露见 docs/AI辅助开发说明_v1.10.md。
+AI 辅助范围、人工参与环节与责任边界的完整披露见 AI辅助开发说明.md。
 
 版本：v1.10

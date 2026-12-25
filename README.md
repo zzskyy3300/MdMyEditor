@@ -159,26 +159,14 @@ WebView2 固定版本运行时请从[微软官方页面](https://developer.micro
 1. `src/MdMyEditor/AppInfo.cs` → `DisplayVersion`（程序内标题 / 使用说明 / 关于页）
 2. `src/MdMyEditor/MdMyEditor.csproj` → `Version`（程序集版本）
 3. `scripts/` 下发布脚本与 `.iss` → 产物文件名中的版本号
-4. `README.md`、`版权与AI辅助声明.txt`、`docs/*_v<版本>.md`、`docs/AI辅助开发说明_v<版本>.md`
-
-## 项目文档
-
-过程性文档均带版本号后缀，便于对照不同版本的实现：
-
-- [规划文档_v1.10.md](docs/规划文档_v1.10.md) — 目标边界、技术选型、发布方案与验收标准
-- [需求文档_v1.10.md](docs/需求文档_v1.10.md) — 功能需求与 UI 改造需求
-- [UI设计文档_v1.10.md](docs/UI设计文档_v1.10.md) — Douzy 风格界面、主题与插画规范
-- [开发文档_v1.10.md](docs/开发文档_v1.10.md) — 模块设计、接口、脚本与任务拆解
-- [验收清单_v1.10.md](docs/验收清单_v1.10.md) — 自动 / 手动 / 离线验收结果
-- [人工验证手册_v1.10.md](docs/人工验证手册_v1.10.md) — 桌面环境可执行验证步骤
-- [AI辅助开发说明_v1.10.md](docs/AI辅助开发说明_v1.10.md) — AI 辅助范围、人工决策与责任边界
+4. `README.md`、`版权与AI辅助声明.txt`、`AI辅助开发说明.md`
 
 ## 目录说明
 
 - `src/MdMyEditor/`：WPF 主程序（Models / Services / ViewModels / Views + 主题 CSS + 模板 + 图标插画）
 - `tests/MdMyEditor.Tests/`：xUnit 单元测试（33 项）
 - `scripts/`：发布脚本（publish-*.ps1）、运行时准备（prepare-runtime.ps1）、Inno Setup 脚本（install-*.iss）、一键构建（build-all.ps1）
-- `docs/`：上述版本化文档与 `images/` 题图、界面截图
+- `docs/`：README 题图与界面截图（过程性开发文档不随公开仓库发布）
 - `examples/`：功能演示 Markdown 文件
 - `artifacts/`：发布产物（不入库）
 - `LICENSE` + `版权与AI辅助声明.txt`：版权与 AI 辅助创作声明
@@ -187,4 +175,4 @@ WebView2 固定版本运行时请从[微软官方页面](https://developer.micro
 
 Copyright © 2026 ZS（zzskyy3300），保留所有权利。
 
-本项目**不附带开源许可证，仅供个人学习与自用**。未经作者书面许可，不得复制、修改、演绎、分发、公开传播或用于任何商业用途。完整条款见 [LICENSE](LICENSE)、[版权与AI辅助声明.txt](版权与AI辅助声明.txt) 与 [AI辅助开发说明_v1.10.md](docs/AI辅助开发说明_v1.10.md)。
+本项目**不附带开源许可证，仅供个人学习与自用**。未经作者书面许可，不得复制、修改、演绎、分发、公开传播或用于任何商业用途。完整条款见 [LICENSE](LICENSE)、[版权与AI辅助声明.txt](版权与AI辅助声明.txt) 与 [AI辅助开发说明.md](AI辅助开发说明.md)。

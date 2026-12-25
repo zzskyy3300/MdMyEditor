@@ -17,6 +17,7 @@ scripts/webview2/Microsoft.WebView2.FixedVersionRuntime.*/
 # WorkBuddy workspace data & AI tool project files
 .workbuddy/
 *.miora
+docs/*.md
 
 # OS
 Thumbs.db
