@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Version>1.10.0</Version>
+    <AssemblyName>MdMyEditor</AssemblyName>
+    <RootNamespace>MdMyEditor</RootNamespace>
+    <ApplicationIcon>Assets\app-icon.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Markdig" Version="1.8.0" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4402.50" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\Themes\*.css" />
+    <EmbeddedResource Include="Assets\template.html" />
+    <Resource Include="Assets\app-icon-128.png" Link="assets/app-icon-128.png" />
+    <Resource Include="Assets\cat-mascot.png" Link="assets/cat-mascot.png" />
+    <Resource Include="Assets\cat-mascot-dark.png" Link="assets/cat-mascot-dark.png" />
+  </ItemGroup>
+
+</Project>

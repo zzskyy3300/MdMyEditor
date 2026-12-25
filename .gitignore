@@ -1,0 +1,24 @@
+# Build artifacts
+bin/
+obj/
+artifacts/
+*.user
+*.suo
+
+# Visual Studio / Rider
+.vs/
+.idea/
+
+# Runtime payloads (large binaries, fetched on demand)
+scripts/runtime/*.exe
+scripts/webview2/*.cab
+scripts/webview2/Microsoft.WebView2.FixedVersionRuntime.*/
+
+# WorkBuddy workspace data & AI tool project files
+.workbuddy/
+*.miora
+
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store

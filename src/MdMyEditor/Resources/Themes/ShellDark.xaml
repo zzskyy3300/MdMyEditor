@@ -1,0 +1,49 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- 深色外壳主题（暖深灰 + 圆角卡片 + 明快点缀色） -->
+    <SolidColorBrush x:Key="AppBackgroundBrush" Color="#1E1B19"/>
+    <SolidColorBrush x:Key="SidebarBackgroundBrush" Color="#26221F"/>
+    <SolidColorBrush x:Key="CardBackgroundBrush" Color="#2E2A26"/>
+    <SolidColorBrush x:Key="PrimaryTextBrush" Color="#F0EAE2"/>
+    <SolidColorBrush x:Key="SecondaryTextBrush" Color="#A89E93"/>
+    <SolidColorBrush x:Key="AccentPinkBrush" Color="#E08AA0"/>
+    <SolidColorBrush x:Key="AccentPinkHoverBrush" Color="#EA9DB0"/>
+    <SolidColorBrush x:Key="AccentPinkPressBrush" Color="#F0B0C0"/>
+    <SolidColorBrush x:Key="AccentPinkSoftBrush" Color="#4A343C"/>
+    <SolidColorBrush x:Key="AccentBlueBrush" Color="#6FA8C9"/>
+    <SolidColorBrush x:Key="AccentBlueHoverBrush" Color="#84B9D8"/>
+    <SolidColorBrush x:Key="AccentBluePressBrush" Color="#9ACAE4"/>
+    <SolidColorBrush x:Key="AccentGreenBrush" Color="#79B897"/>
+    <SolidColorBrush x:Key="AccentGreenHoverBrush" Color="#8EC9A9"/>
+    <SolidColorBrush x:Key="AccentGreenPressBrush" Color="#A4D8BA"/>
+    <SolidColorBrush x:Key="AccentAmberBrush" Color="#D4B26E"/>
+    <SolidColorBrush x:Key="AccentAmberHoverBrush" Color="#E0C285"/>
+    <SolidColorBrush x:Key="AccentAmberPressBrush" Color="#EAD19C"/>
+    <SolidColorBrush x:Key="AccentPurpleBrush" Color="#A98FD0"/>
+    <SolidColorBrush x:Key="AccentPurpleHoverBrush" Color="#BCA5DD"/>
+    <SolidColorBrush x:Key="AccentPurplePressBrush" Color="#CEBBE8"/>
+    <SolidColorBrush x:Key="CardBorderBrush" Color="#3B3530"/>
+    <SolidColorBrush x:Key="EditorBackgroundBrush" Color="#2E2A26"/>
+    <SolidColorBrush x:Key="DividerBrush" Color="#3B3530"/>
+    <SolidColorBrush x:Key="NeutralButtonBrush" Color="#38332E"/>
+    <SolidColorBrush x:Key="NeutralButtonHoverBrush" Color="#453F38"/>
+    <SolidColorBrush x:Key="NeutralButtonPressBrush" Color="#514A42"/>
+    <SolidColorBrush x:Key="ButtonTextBrush" Color="#F0EAE2"/>
+    <SolidColorBrush x:Key="SelectedButtonTextBrush" Color="#1E1B19"/>
+    <SolidColorBrush x:Key="SplitterBrush" Color="#3B3530"/>
+
+    <!-- 覆盖系统颜色键，使下拉菜单、弹窗等原生界面同步深色 -->
+    <SolidColorBrush x:Key="{x:Static SystemColors.MenuBrushKey}" Color="#2E2A26"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.MenuTextBrushKey}" Color="#F0EAE2"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.MenuHighlightBrushKey}" Color="#4A343C"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.MenuBarBrushKey}" Color="#1E1B19"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.ControlBrushKey}" Color="#26221F"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.ControlTextBrushKey}" Color="#F0EAE2"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.WindowBrushKey}" Color="#2E2A26"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.WindowTextBrushKey}" Color="#F0EAE2"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="#E08AA0"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.HighlightTextBrushKey}" Color="#1E1B19"/>
+
+    <BitmapImage x:Key="CatMascotSource" UriSource="../../assets/cat-mascot-dark.png"/>
+</ResourceDictionary>
