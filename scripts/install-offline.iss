@@ -53,6 +53,8 @@ Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"
 Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: desktopicon
 
 [Run]
+; [Files] 阶段才把运行时解压到 {tmp}，因此 .NET 安装必须放在 [Run]（InitializeSetup 阶段该文件尚不存在）
+Filename: "{tmp}\windowsdesktop-runtime-10.0.16-win-x64.exe"; Parameters: "/install /quiet /norestart"; Check: not IsDotNet10DesktopInstalled(); Flags: waituntilterminated runhidden; StatusMsg: "正在安装 .NET 10 桌面运行时..."
 Filename: "{app}\{#MyAppExeName}"; Description: "立即运行 MdMyEditor"; Flags: nowait postinstall skipifsilent
 
 [Code]
@@ -93,6 +95,7 @@ var
   Path: String;
 begin
   Result := False;
+  // 系统级安装
   Path := ExpandConstant('{pf64}\dotnet\shared\Microsoft.WindowsDesktop.App');
   if FindFirst(Path + '\10.*', FindRec) then
   begin
@@ -100,45 +103,17 @@ begin
     FindClose(FindRec);
   end;
   if Result then Exit;
+
+  // 用户目录 .NET SDK 安装（如 %USERPROFILE%\.dotnet）
+  Path := ExpandConstant('{userprofile}\.dotnet\shared\Microsoft.WindowsDesktop.App');
+  if FindFirst(Path + '\10.*', FindRec) then
+  begin
+    Result := True;
+    FindClose(FindRec);
+  end;
+  if Result then Exit;
+
+  // 注册表兜底
   Result := RegKeyExists(HKLM64,
     'SOFTWARE\dotnet\Setup\InstalledVersions\x64\sharedfx\Microsoft.WindowsDesktop.App');
-end;
-
-function PrepareRuntime(): Boolean;
-var
-  TempExe: String;
-  ResultCode: Integer;
-begin
-  Result := True;
-  if IsDotNet10DesktopInstalled() then Exit;
-
-  TempExe := ExpandConstant('{tmp}\windowsdesktop-runtime-10.0.16-win-x64.exe');
-  if not FileExists(TempExe) then
-  begin
-    MsgBox('内置运行时文件缺失，安装包可能不完整。', mbError, MB_OK);
-    Result := False;
-    Exit;
-  end;
-
-  if not Exec(TempExe, '/install /quiet /norestart', '', SW_HIDE, ewWaitUntilTerminated, ResultCode) then
-  begin
-    MsgBox('无法启动运行时安装器。', mbError, MB_OK);
-    Result := False;
-    Exit;
-  end;
-
-  if ResultCode <> 0 then
-  begin
-    Exec(TempExe, '/repair /quiet /norestart', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
-    if ResultCode <> 0 then
-    begin
-      MsgBox('运行时安装失败（错误码 ' + IntToStr(ResultCode) + '）。', mbError, MB_OK);
-      Result := False;
-    end;
-  end;
-end;
-
-function InitializeSetup(): Boolean;
-begin
-  Result := PrepareRuntime();
 end;
