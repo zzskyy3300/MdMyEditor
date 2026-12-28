@@ -106,6 +106,15 @@ begin
   end;
   if Result then Exit;
 
+  // 用户目录 .NET SDK 安装（如 %USERPROFILE%\.dotnet）
+  Path := ExpandConstant('{userprofile}\.dotnet\shared\Microsoft.WindowsDesktop.App');
+  if FindFirst(Path + '\10.*', FindRec) then
+  begin
+    Result := True;
+    FindClose(FindRec);
+  end;
+  if Result then Exit;
+
   // 兜底：注册表键存在即可（值名在不同机器上不固定）
   Result := RegKeyExists(HKLM64,
     'SOFTWARE\dotnet\Setup\InstalledVersions\x64\sharedfx\Microsoft.WindowsDesktop.App');
@@ -131,11 +140,13 @@ begin
       TempFile := ExpandConstant('{tmp}\windowsdesktop-runtime.exe');
       if not Exec(TempFile, '/install /quiet /norestart', '', SW_HIDE, ewWaitUntilTerminated, ResultCode) then
         RaiseException('无法启动运行时安装器');
-      if ResultCode <> 0 then
+      // 3010 = ERROR_SUCCESS_REBOOT_REQUIRED，安装成功但需重启，不能判失败
+      if (ResultCode <> 0) and (ResultCode <> 3010) then
       begin
         // 重试一次 repair
         Exec(TempFile, '/repair /quiet /norestart', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
-        if ResultCode <> 0 then RaiseException('运行时安装失败（错误码 ' + IntToStr(ResultCode) + '）');
+        if (ResultCode <> 0) and (ResultCode <> 3010) then
+          RaiseException('运行时安装失败（错误码 ' + IntToStr(ResultCode) + '）');
       end;
     except
       MsgBox('自动下载或安装运行时失败。请手动安装 .NET 10 Desktop Runtime 后重试，或改用离线完整安装包。',
